@@ -120,15 +120,21 @@ static bool m100_probe_baudrate(M100Module* module, uint32_t baudrate) {
                 uhf_buffer_get_size(module->uart->buffer),
                 &payload,
                 &payload_len);
+            if(!valid || payload_len == 0)
+                m100_probe_rx_bytes += uhf_buffer_get_size(module->uart->buffer);
             return valid && payload_len > 0;
         }
         furi_delay_ms(1);
     }
+    m100_probe_rx_bytes += uhf_buffer_get_size(module->uart->buffer);
     return false;
 }
 
+size_t m100_probe_rx_bytes = 0;
+
 bool m100_detect_baudrate(M100Module* module) {
     static const uint32_t rates[] = {115200, 19200, 9600, 384000};
+    m100_probe_rx_bytes = 0;
     for(size_t i = 0; i < COUNT_OF(rates); i++) {
         if(m100_probe_baudrate(module, rates[i])) return true;
     }

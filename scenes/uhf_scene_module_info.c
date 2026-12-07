@@ -111,6 +111,8 @@ bool uhf_scene_module_info_on_event(void* ctx, SceneManagerEvent event) {
                     AlignCenter,
                     FontPrimary,
                     "No UHF Module found");
+                static char rx_line[24];
+                snprintf(rx_line, sizeof rx_line, "RX bytes: %u", (unsigned)m100_probe_rx_bytes);
                 widget_add_string_multiline_element(
                     uhf_app->widget,
                     64,
@@ -118,7 +120,9 @@ bool uhf_scene_module_info_on_event(void* ctx, SceneManagerEvent event) {
                     AlignCenter,
                     AlignCenter,
                     FontSecondary,
-                    "No answer at 115200,\n19200 or 9600.\nWiring: Start > About.");
+                    "No answer at 115200,\n19200, 9600 or 384000.\nWiring: Start > About.");
+                widget_add_string_element(
+                    uhf_app->widget, 64, 47, AlignCenter, AlignTop, FontSecondary, rx_line);
                 widget_add_button_element(
                     uhf_app->widget,
                     GuiButtonTypeLeft,
