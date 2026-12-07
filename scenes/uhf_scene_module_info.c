@@ -54,6 +54,7 @@ bool uhf_scene_module_info_on_event(void* ctx, SceneManagerEvent event) {
             }
         } else if(event.event == UHFCustomEventVerifyDone) {
             if(uhf_app->device_verified) {
+                m100_apply_defaults(uhf_app->worker->module);
                 widget_reset(uhf_app->widget);
                 furi_string_reset(temp_str);
                 M100Module* module = uhf_app->worker->module;
@@ -117,7 +118,7 @@ bool uhf_scene_module_info_on_event(void* ctx, SceneManagerEvent event) {
                     AlignCenter,
                     AlignCenter,
                     FontSecondary,
-                    "Please refer to the git@frux-c/uhf_rfid for help.");
+                    "Wiring: Start > About.");
                 widget_add_button_element(
                     uhf_app->widget,
                     GuiButtonTypeLeft,
