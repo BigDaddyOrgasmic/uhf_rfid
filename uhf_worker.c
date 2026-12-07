@@ -3,7 +3,13 @@
 
 // yrm100 module commands
 UHFWorkerEvent verify_module_connected(UHFWorker* uhf_worker) {
-    if(!m100_detect_baudrate(uhf_worker->module)) return UHFWorkerEventFail;
+    if(!m100_detect_baudrate(uhf_worker->module)) {
+        /* the module can latch on a half-received frame; cycle 5 V and try once more */
+        furi_hal_power_disable_otg();
+        furi_delay_ms(400);
+        furi_hal_power_enable_otg();
+        if(!m100_detect_baudrate(uhf_worker->module)) return UHFWorkerEventFail;
+    }
     char* hw_version = m100_get_hardware_version(uhf_worker->module);
     char* sw_version = m100_get_software_version(uhf_worker->module);
     char* manufacturer = m100_get_manufacturers(uhf_worker->module);
