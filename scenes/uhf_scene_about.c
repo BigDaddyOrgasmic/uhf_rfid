@@ -40,7 +40,9 @@ void uhf_scene_about_on_enter(void* ctx) {
     widget_add_line_element(widget, 36, 35, 31, 32);
 
     widget_add_string_element(
-        widget, 1, 52, AlignLeft, AlignTop, FontKeyboard, "pin 9 3V3 only if 0V");
+        widget, 1, 50, AlignLeft, AlignTop, FontKeyboard, "9 3V3 -> EN 2");
+    widget_add_string_element(
+        widget, 1, 57, AlignLeft, AlignTop, FontKeyboard, "3V3 enables");
     widget_add_button_element(
         widget, GuiButtonTypeRight, "Details", uhf_scene_about_widget_callback, uhf_app);
     view_dispatcher_switch_to_view(uhf_app->view_dispatcher, UHFViewWidget);
