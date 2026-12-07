@@ -3,7 +3,8 @@
 enum SubmenuIndex {
     SubmenuIndexRead,
     SubmenuIndexSaved,
-    SubmenuIndexSettings
+    SubmenuIndexSettings,
+    SubmenuIndexAbout,
 };
 
 void uhf_scene_start_submenu_callback(void* ctx, uint32_t index) {
@@ -21,6 +22,8 @@ void uhf_scene_start_on_enter(void* ctx) {
         submenu, "Saved", SubmenuIndexSaved, uhf_scene_start_submenu_callback, uhf_app);
     submenu_add_item(
         submenu, "Settings", SubmenuIndexSettings, uhf_scene_start_submenu_callback, uhf_app);
+    submenu_add_item(
+        submenu, "Wiring / About", SubmenuIndexAbout, uhf_scene_start_submenu_callback, uhf_app);
 
     submenu_set_selected_item(
         submenu, scene_manager_get_scene_state(uhf_app->scene_manager, UHFSceneStart));
@@ -46,6 +49,11 @@ bool uhf_scene_start_on_event(void* ctx, SceneManagerEvent event) {
             scene_manager_set_scene_state(
                 uhf_app->scene_manager, UHFSceneStart, SubmenuIndexSettings);
             scene_manager_next_scene(uhf_app->scene_manager, UHFSceneSettings);
+            consumed = true;
+        } else if(event.event == SubmenuIndexAbout) {
+            scene_manager_set_scene_state(
+                uhf_app->scene_manager, UHFSceneStart, SubmenuIndexAbout);
+            scene_manager_next_scene(uhf_app->scene_manager, UHFSceneAbout);
             consumed = true;
         }
     }
