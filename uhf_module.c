@@ -1,6 +1,7 @@
 #include "uhf_module.h"
 #include "uhf_module_cmd.h"
 #include "uhf_frame.h"
+#include "uhf_probe.h"
 
 #define DELAY_MS  100
 #define WAIT_TICK 4000 // max wait time in between each byte
@@ -133,10 +134,13 @@ static bool m100_probe_baudrate(M100Module* module, uint32_t baudrate) {
 size_t m100_probe_rx_bytes = 0;
 
 bool m100_detect_baudrate(M100Module* module) {
-    static const uint32_t rates[] = {115200, 19200, 9600, 384000};
     m100_probe_rx_bytes = 0;
-    for(size_t i = 0; i < COUNT_OF(rates); i++) {
-        if(m100_probe_baudrate(module, rates[i])) return true;
+    /* VCC comes up here; give the module time to boot before the first frame. */
+    furi_delay_ms(UHF_PROBE_SETTLE_MS);
+    for(size_t pass = 0; pass < UHF_PROBE_PASSES; pass++) {
+        for(size_t i = 0; i < uhf_probe_rate_count(); i++) {
+            if(m100_probe_baudrate(module, uhf_probe_rate_at(pass, i))) return true;
+        }
     }
     uhf_uart_set_baudrate(module->uart, DEFAULT_BAUDRATE);
     return false;
