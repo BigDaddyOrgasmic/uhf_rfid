@@ -118,7 +118,7 @@ bool uhf_scene_module_info_on_event(void* ctx, SceneManagerEvent event) {
                     AlignCenter,
                     AlignCenter,
                     FontSecondary,
-                    "Wiring: Start > About.");
+                    "No answer at 115200,\n19200 or 9600.\nWiring: Start > About.");
                 widget_add_button_element(
                     uhf_app->widget,
                     GuiButtonTypeLeft,
