@@ -1,5 +1,13 @@
 # [UHF]RFID App for FlipperZero
 
+> **Fork.** Personal fork of [frux-c/uhf_rfid](https://github.com/frux-c/uhf_rfid). Fixes a
+> `malloc(0)` crash on empty or truncated module replies, defaults the app to 115200 baud,
+> CN1 and 12 dBm, and puts the wiring on the About screen. No upstream PR is open.
+>
+> **Wiring:** GPIO 13 TX to module RXD, GPIO 14 RX to module TXD, GND to GND, pin 1 5V to
+> VCC. Pin 9 3V3 only if the module 3V3 lead reads about 0 V. Strap EN to VCC if present.
+> Power off while wiring. 3V3 is not a second VCC.
+
 <div style="
 display: flex;
 flex-direction: row;
