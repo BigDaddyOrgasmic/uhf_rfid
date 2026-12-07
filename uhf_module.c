@@ -410,7 +410,7 @@ bool m100_set_transmitting_power(M100Module* module, uint16_t power) {
 }
 
 void m100_apply_defaults(M100Module* module) {
-    m100_set_baudrate(module, DEFAULT_BAUDRATE);
+    // keep the baud that answered the probe, do not force DEFAULT_BAUDRATE
     m100_set_working_region(module, DEFAULT_WORKING_REGION);
     m100_set_transmitting_power(module, DEFAULT_TRANSMITTING_POWER);
 }
