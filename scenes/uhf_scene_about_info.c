@@ -43,7 +43,7 @@ void uhf_scene_about_info_on_enter(void* ctx) {
         "1 check TX/RX crossover\n"
         "2 pin 1 to pin 8 = about 5V\n"
         "3 then the module VCC pads\n"
-        "4 try baud 9600 or 19200");
+        "4 baud is auto-detected");
     widget_add_button_element(
         widget, GuiButtonTypeLeft, "Wiring", uhf_scene_about_info_widget_callback, uhf_app);
     view_dispatcher_switch_to_view(uhf_app->view_dispatcher, UHFViewWidget);
