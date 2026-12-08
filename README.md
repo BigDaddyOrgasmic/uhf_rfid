@@ -4,9 +4,11 @@
 > `malloc(0)` crash on empty or truncated module replies, defaults the app to 115200 baud,
 > CN1 and 12 dBm, and puts the wiring on the About screen. No upstream PR is open.
 >
-> **Wiring:** GPIO 13 TX to module RXD, GPIO 14 RX to module TXD, GND to GND, pin 1 5V to
-> VCC. Pin 9 3V3 only if the module 3V3 lead reads about 0 V. Strap EN to VCC if present.
-> Power off while wiring. 3V3 is not a second VCC.
+> **Verified wiring** (bought harness, module socket labels the wire colours red, black,
+> yellow, green, blue under the plug): pin 1 to VCC (blue), pin 8 to GND (red), pin 9 to
+> EN (black), pin 13 to RXD (yellow), pin 14 to TXD (green). The stock harness is mirrored:
+> blue, green, yellow, black, red. Match the socket labels, never the colours alone.
+> Power off while wiring. 5V powers, 3V3 only enables.
 
 <div style="
 display: flex;
